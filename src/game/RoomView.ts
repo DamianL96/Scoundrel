@@ -47,24 +47,29 @@ export class RoomView{
         });
 
 
-        const cardWidth = 180;
-        const spacing = 20;
-
         const totalWidth= 
-            RoomView.SLOTS * cardWidth + 
-            (RoomView.SLOTS - 1) * spacing;
+            this.columns * this.cardWidth + 
+            (this.columns - 1) * this.spacing;
+
+        const totalRows = Math.ceil(RoomView.SLOTS / this.columns);
+        const rowSpacing = 14;
 
         const startX= 
             (this.scene.scale.width - totalWidth) / 2 +
-            cardWidth / 2; 
+            this.cardWidth / 2; 
         
+        const startY = this.centerY - ((totalRows -1) * (this.cardHeight + rowSpacing)) / 2;
+
         let animationIndex = 0;
 
         this.slots.forEach( (card, slotIndex)=>{
             if(card === null)return;
 
-            const x = startX + slotIndex * (cardWidth + spacing);
-            const y = this.centerY;
+            const column = slotIndex % this.columns;
+            const row = Math.floor(slotIndex / this.columns);
+
+            const x = startX + column * (this.cardWidth + this.spacing);
+            const y = startY + row * (this.cardHeight + rowSpacing);
 
             //ya existe la carta?
             let cardView = this.cardViews.find( view=> view.getCard().equals(card));
@@ -78,7 +83,12 @@ export class RoomView{
             }
 
             //crea la carta nueva en la posicion del mazo
-            cardView = new CardView(this.scene, 80, 150, card);
+            cardView = new CardView(
+                this.scene, 
+                80, 150, 
+                card, true, 
+                this.cardWidth, this.cardHeight
+            );
 
             cardView.setSelected(selectedCard !== null && card.equals(selectedCard));
 
