@@ -2,7 +2,6 @@ import * as Phaser from 'phaser';
 import { CardView } from './CardView';
 import { Weapon } from '../domain/Weapon';
 import { CardButton } from './CardButton';
-import { vi } from 'vitest';
 
 export class WeaponView{
     private weaponCardView: CardView | null = null;

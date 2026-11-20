@@ -15,7 +15,7 @@ export class CardButton extends Phaser.GameObjects.Container{
 
         const hasImage = textureKey !== undefined && scene.textures.exists(textureKey);
         
-        this.rectangulo = scene.add.rectangle(0, 0, 90, 130, 0xffffff, hasImage? 0:1 ).setStrokeStyle(2, 0x000000);
+        this.rectangulo = scene.add.rectangle(0, 0, 180, 260, 0xffffff, hasImage? 0:1 ).setStrokeStyle(1, 0x000000);
 
         if (interactive) {
             this.rectangulo.setInteractive({ useHandCursor: true });
@@ -25,7 +25,7 @@ export class CardButton extends Phaser.GameObjects.Container{
         }
 
         if (hasImage) {
-            const image = scene.add.image(0, 0, textureKey!).setDisplaySize(90, 130);
+            const image = scene.add.image(0, 0, textureKey!).setDisplaySize(180, 260);
             this.add([image, this.rectangulo]);
             
         } else {

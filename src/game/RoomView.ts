@@ -29,7 +29,7 @@ export class RoomView{
         });
 
 
-        const cardWidth = 90;
+        const cardWidth = 180;
         const spacing = 20;
 
         const totalWidth= 

@@ -5,7 +5,7 @@ export class DeckView{
     private countText: Phaser.GameObjects.Text;
 
     constructor(scene: Phaser.Scene, x:number, y:number){
-        this.rectangle = scene.add.rectangle(x, y, 90, 130, 0x1b3a5c).setStrokeStyle(2, 0x000000);
+        this.rectangle = scene.add.rectangle(x, y, 180, 260, 0x1b3a5c).setStrokeStyle(1, 0x000000);
         this.countText = scene.add.text(x, y, '', {
             fontSize: '20px',
             color: '#ffffff'

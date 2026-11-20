@@ -68,7 +68,7 @@ export class MainScene extends Phaser.Scene{
         this.escapeButton = new CardButton( this, 1180, 300, 'Huir');
         this.escapeButton.on('clicked', ()=> this.handle ( () => this.onEscapeClicked()));
 
-        this.deckView = new DeckView(this, 80, 150);
+        this.deckView = new DeckView(this, 110, 200);
 
         this.deckView.onDeckClicked(()=> this.handle ( () => this.onDeckClicked()));
 

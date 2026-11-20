@@ -9,6 +9,10 @@ const config: Phaser.Types.Core.GameConfig = {
     height: 800,
     backgroundColor: '#8f7a41',
     parent: 'app', //id del div en index.html donde aparece el canvas
+    scale:{
+        mode: Phaser.Scale.RESIZE,
+        autoCenter: Phaser.Scale.CENTER_BOTH
+    },
     scene: [MainScene, GameOverScene]
 };
 
