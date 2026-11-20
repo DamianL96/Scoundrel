@@ -7,9 +7,24 @@ export class CardView extends CardButton{
 
     //private rectangle: Phaser.GameObjects.Rectangle;
 
-    constructor(scene: Phaser.Scene, x: number, y: number, private card: Card, interactive:boolean=true){
+    constructor(
+        scene: Phaser.Scene,
+        x: number, y: number, 
+        private card: Card, 
+        interactive:boolean=true,
+        cardWidth: number = 180,
+        cardHeight: number = 260
+    ){
 
-        super(scene, x, y, `${cardTextureKey(card)}\n${card.value}`, interactive, cardTextureKey(card));
+        super(
+            scene, 
+            x, y, 
+            `${cardTextureKey(card)}\n${card.value}`, 
+            interactive, 
+            cardTextureKey(card),
+            cardWidth,
+            cardHeight
+        );
 
         
         this.on('clicked',() => this.emit('card-clicked', this.card)); //emite la carta cuando es clickada

@@ -7,15 +7,35 @@ export class CardButton extends Phaser.GameObjects.Container{
     private baseY:number;
     private hovered: boolean = false;
     private hoverEnabled: boolean = true;
+    
+    private cardWidth: number;
+    private cardHeight: number;
 
-    constructor(scene: Phaser.Scene, x: number, y: number, label: string, interactive: boolean = true, textureKey?: string) {
+    constructor(
+        scene: Phaser.Scene,
+        x: number, y: number,
+        label: string,
+        interactive: boolean = true,
+        textureKey?: string,
+        cardWidth: number = 180,
+        cardHeight: number = 260
+    ) {
         super(scene, x, y);
+
+        this.cardWidth = cardWidth;
+        this.cardHeight = cardHeight;
 
         this.baseY = y; //guarda la posicion original de la carta (para la animacion del hover)
 
         const hasImage = textureKey !== undefined && scene.textures.exists(textureKey);
         
-        this.rectangulo = scene.add.rectangle(0, 0, 180, 260, 0xffffff, hasImage? 0:1 ).setStrokeStyle(1, 0x000000);
+        this.rectangulo = scene.add.rectangle(
+            0, 0,
+            this.cardWidth,
+            this.cardHeight,
+            0xffffff,
+            hasImage? 0:1
+        ).setStrokeStyle(1, 0x000000);
 
         if (interactive) {
             this.rectangulo.setInteractive({ useHandCursor: true });
@@ -25,15 +45,18 @@ export class CardButton extends Phaser.GameObjects.Container{
         }
 
         if (hasImage) {
-            const image = scene.add.image(0, 0, textureKey!).setDisplaySize(180, 260);
+            const image = scene.add.image(0, 0, textureKey!)
+                .setDisplaySize(this.cardWidth, this.cardHeight);
+
             this.add([image, this.rectangulo]);
             
         } else {
             const text = scene.add.text(0, 0, label, {
-                fontSize: '18px',
+                fontSize: `${Math.max(12, this.cardWidth *0.1)}px`,
                 color: '#000000',
                 align: 'center'
             }).setOrigin(0.5);
+
             this.add([this.rectangulo, text]);
         }
 
@@ -116,8 +139,8 @@ export class CardButton extends Phaser.GameObjects.Container{
         const attackScaleY = 1.12;
 
         // Coordenadas de la esquina superior izquierda
-        const localX = direction * 45 * attackScaleX;
-        const localY = -65 * attackScaleY;
+        const localX = direction * (this.cardWidth / 2) * attackScaleX;
+        const localY = -(this.cardHeight / 2) * attackScaleY;
 
         // Rotamos ese punto alrededor del centro de la carta
         const offsetX =

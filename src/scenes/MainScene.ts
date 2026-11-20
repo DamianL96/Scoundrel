@@ -7,6 +7,8 @@ import { DeckView } from '../game/DeckView';
 import { WeaponView } from '../game/WeaponView';
 import { cardTextureKey } from '../game/cardTextures';
 import { Suit } from '../domain/enums/Suit';
+import { LayoutConfig } from '../game/LayoutConfig';
+import { calculateLayout } from '../game/calculateLayout';
 
 export class MainScene extends Phaser.Scene{
 
@@ -23,6 +25,8 @@ export class MainScene extends Phaser.Scene{
     private isGameOver: boolean = false;
 
     private isAnimating: boolean = false;
+
+    private layout!: LayoutConfig;
 
     constructor(){
         super({key:'MainScene'});
@@ -48,6 +52,8 @@ export class MainScene extends Phaser.Scene{
 
     create():void{
 
+        this.layout = calculateLayout(this.scale.width, this.scale.height);
+
         this.isGameOver = false;
         this.selectedMonster = null;
 
@@ -56,20 +62,19 @@ export class MainScene extends Phaser.Scene{
 
         this.healthText = this.add.text(20, 20, '', { fontSize:'24px', color: '#ffffff'});
 
-        this.roomView = new RoomView( this, 300);
+        this.roomView = new RoomView(this, this.layout.roomY);
         this.roomView.onCardClicked(card => this.handle(() => this.onCardClicked(card)));
 
-        this.bareHandedButton = new CardButton( this, 690, 500, 'A puño \nlimpio');
+        this.bareHandedButton = new CardButton( this, this.layout.bareHandedX, this.layout.bareHandedY, 'A puño \nlimpio');
         this.bareHandedButton.on('clicked', () => this.onBareHandClicked());
 
-        this.weaponView= new WeaponView(this, 800, 500);
+        this.weaponView= new WeaponView(this, this.layout.weaponX, this.layout.weaponY);
         this.weaponView.onWeaponClicked(() => this.onWeaponSlotClicked());
 
-        this.escapeButton = new CardButton( this, 1180, 300, 'Huir');
+        this.escapeButton = new CardButton( this, this.layout.escapeX, this.layout.escapeY, 'Huir');
         this.escapeButton.on('clicked', ()=> this.handle ( () => this.onEscapeClicked()));
 
-        this.deckView = new DeckView(this, 110, 200);
-
+        this.deckView = new DeckView(this, this.layout.deckX, this.layout.escapeY);
         this.deckView.onDeckClicked(()=> this.handle ( () => this.onDeckClicked()));
 
         this.render();
