@@ -25,7 +25,6 @@ export class MainScene extends Phaser.Scene{
     private isGameOver: boolean = false;
 
     private isAnimating: boolean = false;
-
     private layout!: LayoutConfig;
 
     constructor(){

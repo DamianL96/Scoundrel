@@ -9,7 +9,25 @@ export class RoomView{
     private slots: (Card | null)[] = new Array(RoomView.SLOTS).fill(null);
     private cardClickedCallback: ((card: Card)=>void) | null = null;
 
-    constructor( private scene: Phaser.Scene, private centerY: number){}
+    private cardWidth: number;
+    private cardHeight: number;
+    private spacing: number;
+    private columns: number;
+
+
+    constructor( 
+        private scene: Phaser.Scene, 
+        private centerY: number,
+        cardWidth:number = 180,
+        cardHeight: number = 260,
+        spacing: number = 20,
+        columns: number = 4
+    ){
+        this.cardWidth = cardWidth;
+        this.cardHeight = cardHeight;
+        this.spacing = spacing;
+        this.columns = columns;
+    }
 
     render(cards: Card[], selectedCard: Card | null): void{
       
