@@ -1,21 +1,31 @@
 export interface LayoutConfig{
     isMobile: boolean;
 
+    //cartas
     cardWidth: number;
     cardHeight: number;
     cardSpacing: number;
 
+    //habitacion
     roomY: number;
 
+    //mazo
     deckX: number;
     deckY: number;
 
+    //arma
     weaponX: number;
     weaponY: number;
 
+    //puño
     bareHandedX: number;
     bareHandedY: number;
 
+    //escapar
     escapeX: number;
     escapeY: number;
+
+    //vida
+    healthX: number;
+    healthY: number;
 }

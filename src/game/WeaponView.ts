@@ -13,7 +13,9 @@ export class WeaponView{
         private scene: Phaser.Scene,
         private x:number,
         private y:number,
-        private spacing:number= 110
+        private spacing:number= 20,
+        private cardWidth: number= 180,
+        private cardHeight: number= 260
     ){}
 
     onWeaponClicked(callback:()=>void):void{
@@ -24,17 +26,44 @@ export class WeaponView{
         this.clear();
 
         if(!weapon){
-            this.emptySlot = new CardButton(this.scene, this.x, this.y, 'Sin\nArma', false);
+            this.emptySlot = new CardButton(
+                this.scene, 
+                this.x, 
+                this.y, 
+                'Sin\nArma', 
+                false,
+                undefined,
+                this.cardWidth,
+                this.cardHeight
+            );
+
             this.emptySlot.setAlpha(0.4);
             return;
         }
 
-        this.weaponCardView = new CardView( this.scene, this.x, this.y, weapon.getWeapon(), true);
-        this.weaponCardView.on('clicked',()=>this.clickCallback?.());
+        this.weaponCardView = new CardView( 
+            this.scene, 
+            this.x, 
+            this.y, 
+            weapon.getWeapon(), 
+            true,
+            this.cardWidth,
+            this.cardHeight
+        );
 
+        this.weaponCardView.on('clicked',()=>this.clickCallback?.());
         const lastDefeated = weapon.getLastMonsterDefeated();
+
         if(lastDefeated){
-            this.lastDefeatedView = new CardView (this.scene, (this.x+120), this.y, lastDefeated, false);
+            this.lastDefeatedView = new CardView (
+                this.scene,
+                this.x + this.cardWidth + this.spacing, 
+                this.y, 
+                lastDefeated, 
+                false,
+                this.cardWidth,
+                this.cardHeight
+            );
         }
     }
 
@@ -95,6 +124,9 @@ export class WeaponView{
     }
 
     getLastDefeatedPosition():{x:number; y:number}{
-        return { x:this.x +120, y:this.y}
+        return { 
+            x:this.x + this.cardWidth + this.spacing, 
+            y:this.y
+        };
     }
 }

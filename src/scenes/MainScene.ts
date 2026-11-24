@@ -73,7 +73,7 @@ export class MainScene extends Phaser.Scene{
         this.escapeButton = new CardButton( this, this.layout.escapeX, this.layout.escapeY, 'Huir');
         this.escapeButton.on('clicked', ()=> this.handle ( () => this.onEscapeClicked()));
 
-        this.deckView = new DeckView(this, this.layout.deckX, this.layout.escapeY);
+        this.deckView = new DeckView(this, this.layout.deckX, this.layout.deckY);
         this.deckView.onDeckClicked(()=> this.handle ( () => this.onDeckClicked()));
 
         this.render();
@@ -207,7 +207,7 @@ export class MainScene extends Phaser.Scene{
     //realiza las animaciones del ataque
     private startAttack( attacker: CardButton, useWeapon:boolean): void{
         
-        if(!this.selectedMonster || this.isAnimating || this.isAnimating) return;
+        if(!this.selectedMonster || this.isAnimating) return;
 
         const monster= this.selectedMonster;
 
