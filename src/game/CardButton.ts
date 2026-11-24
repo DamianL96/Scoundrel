@@ -27,7 +27,9 @@ export class CardButton extends Phaser.GameObjects.Container{
 
         this.baseY = y; //guarda la posicion original de la carta (para la animacion del hover)
 
-        const hasImage = textureKey !== undefined && scene.textures.exists(textureKey);
+        const hasImage = 
+            textureKey !== undefined && 
+            scene.textures.exists(textureKey);
         
         this.rectangulo = scene.add.rectangle(
             0, 0,
