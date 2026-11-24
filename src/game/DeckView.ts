@@ -4,8 +4,19 @@ export class DeckView{
     private rectangle: Phaser.GameObjects.Rectangle;
     private countText: Phaser.GameObjects.Text;
 
-    constructor(scene: Phaser.Scene, x:number, y:number){
-        this.rectangle = scene.add.rectangle(x, y, 180, 260, 0x1b3a5c).setStrokeStyle(1, 0x000000);
+    constructor(
+        scene: Phaser.Scene, 
+        x:number, 
+        y:number,
+        cardWidth: number = 180,
+        cardHeight: number = 260    
+    ){
+        this.rectangle = scene.add.rectangle(
+            x, y, 
+            cardWidth, cardHeight, 
+            0x1b3a5c
+        ).setStrokeStyle(1, 0x000000);
+        
         this.countText = scene.add.text(x, y, '', {
             fontSize: '20px',
             color: '#ffffff'

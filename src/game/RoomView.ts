@@ -58,7 +58,8 @@ export class RoomView{
             (this.scene.scale.width - totalWidth) / 2 +
             this.cardWidth / 2; 
         
-        const startY = this.centerY - ((totalRows -1) * (this.cardHeight + rowSpacing)) / 2;
+        const startY = this.centerY - ((totalRows -1) *
+            (this.cardHeight + rowSpacing)) / 2;
 
         let animationIndex = 0;
 
@@ -76,8 +77,7 @@ export class RoomView{
 
             if(cardView){
                 cardView.setSelected(
-                    selectedCard !== null &&
-                    card.equals(selectedCard)
+                    selectedCard !== null && card.equals(selectedCard)
                 );
                 return;
             }
