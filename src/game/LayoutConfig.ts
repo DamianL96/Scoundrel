@@ -13,14 +13,19 @@ export interface LayoutConfig{
     deckX: number;
     deckY: number;
 
-    //arma
-    weaponX: number;
-    weaponY: number;
-
     //puño
     bareHandedX: number;
     bareHandedY: number;
 
+    //arma
+    weaponX: number;
+    weaponY: number;
+
+    //monstruo derrotado
+    monsterDefeatedX: number;
+    monsterDefeatedY: number;
+
+   
     //escapar
     escapeX: number;
     escapeY: number;
