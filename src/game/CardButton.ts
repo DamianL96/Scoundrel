@@ -4,6 +4,9 @@ import * as Phaser from 'phaser';
 export class CardButton extends Phaser.GameObjects.Container{
     protected rectangulo: Phaser.GameObjects.Rectangle;
 
+    private image: Phaser.GameObjects.Image | null = null;
+    private text: Phaser.GameObjects.Text | null = null;
+
     private baseY:number;
     private hovered: boolean = false;
     private hoverEnabled: boolean = true;

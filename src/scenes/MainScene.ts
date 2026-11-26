@@ -128,11 +128,15 @@ export class MainScene extends Phaser.Scene{
     private handleResize( gameSize: Phaser.Structs.Size): void{
         if(this.isAnimating) return;
 
-        this.layout = calculateLayout(
-            gameSize.width,
-            gameSize.height
-        );
-        //actualizar posiciones de vistas
+        this.layout = calculateLayout(gameSize.width, gameSize.height);
+        
+        //actualizar las posiciones de vistas
+        this.roomView.updateLayout(this.layout.roomY, this.layout.deckX, this.layout.deckY);
+        this.deckView.setLayoutPosition(this.layout.deckX, this.layout.deckY);
+        this.weaponView.updateLayout(this.layout.weaponX, this.layout.weaponY, this.layout.cardSpacing);
+        this.bareHandedButton.setLayoutPosition(this.layout.bareHandedX, this.layout.bareHandedY);
+        this.escapeButton.setLayoutPosition(this.layout.escapeX, this.layout.escapeY);
+        this.healthText.setPosition(this.layout.healthX, this.layout.healthY);
     }
 
     private render(): void{
@@ -327,8 +331,8 @@ export class MainScene extends Phaser.Scene{
 
         this.isAnimating= true;
 
-        const targetX = this.layout.healthX;
-        const targetY = this.layout.healthY;
+        const targetX = this.healthText.x;
+        const targetY = this.healthText.y;
 
         cardView.animateHeal(targetX,targetY, ()=>{
             
