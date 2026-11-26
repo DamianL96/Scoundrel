@@ -1,6 +1,7 @@
 import * as Phaser from 'phaser';
 import { Card } from "../domain/Card";
 import { CardView } from "./CardView";
+import { Room } from '../domain/Room';
 
 export class RoomView{
     
@@ -177,5 +178,35 @@ export class RoomView{
             duration:35, yoyo:true, repeat:2,
             ease:'Sine.InOut'
         });
+    }
+
+    updateLayout(centerY:number, deckX:number, deckY:number):void{
+
+        this.centerY = centerY;
+        this.deckX = deckX;
+        this.deckY = deckY;
+
+        const totalWidth = this.columns*this.cardWidth + (this.columns-1)*this.spacing;
+        const totalRows = Math.ceil(RoomView.SLOTS/this.columns);
+        const rowSpacing = 14;
+        const startX = (this.scene.scale.width-totalWidth)/2 + this.cardWidth/2;
+        const startY = this.centerY - ((totalRows-1) * (this.cardHeight+rowSpacing)) /2;
+
+        this.slots.forEach((card, slotIndex)=>{
+            if(card === null) return;
+
+            const column = slotIndex % this.columns;
+            const row = Math.floor(slotIndex/this.columns);
+
+            const x = startX +column *(this.cardWidth +this.spacing);
+            const y = startY + row *(this.cardHeight +rowSpacing);
+
+            const cardView = this.getCardView(card);
+
+            if(!cardView) return;
+
+            cardView.setLayoutPosition(x, y);
+        })
+
     }
 }

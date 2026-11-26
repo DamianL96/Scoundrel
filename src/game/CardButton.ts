@@ -121,6 +121,24 @@ export class CardButton extends Phaser.GameObjects.Container{
         this.baseY = y;
     }
 
+
+    setLayoutPosition(x:number, y:number):void{
+        //cancelar posible animacion de hover
+        this.scene.tweens.killTweensOf(this);
+        this.hovered = false;
+
+        this.baseY = y;//actualizar posicion original
+        
+        this.setPosition(x, y); //reubicar contenedor
+
+        this.setScale(1);   //restablecer transformaciones visuales
+        this.setRotation(0);
+    }
+
+
+    ///ANIMACIONES--------------------------------------------------------------------------
+    ///-------------------------------------------------------------------------------------
+
     animateAttack(targetX:number, targetY:number, onImpact:()=>void, onComplete:()=>void):void{
 
         const originX = this.x;

@@ -117,6 +117,22 @@ export class MainScene extends Phaser.Scene{
         this.deckView.onDeckClicked(()=> this.handle ( () => this.onDeckClicked()));
 
         this.render();
+
+        this.scale.on(
+            Phaser.Scale.Events.RESIZE,
+            this.handleResize,
+            this    
+        );
+    }
+
+    private handleResize( gameSize: Phaser.Structs.Size): void{
+        if(this.isAnimating) return;
+
+        this.layout = calculateLayout(
+            gameSize.width,
+            gameSize.height
+        );
+        //actualizar posiciones de vistas
     }
 
     private render(): void{
@@ -311,8 +327,8 @@ export class MainScene extends Phaser.Scene{
 
         this.isAnimating= true;
 
-        const targetX = 80;
-        const targetY = 30;
+        const targetX = this.layout.healthX;
+        const targetY = this.layout.healthY;
 
         cardView.animateHeal(targetX,targetY, ()=>{
             

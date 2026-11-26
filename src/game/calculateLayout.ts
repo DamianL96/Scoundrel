@@ -20,20 +20,20 @@ export function calculateLayout(width: number, height:number):LayoutConfig{
 
             roomY: height * 0.30,
             
-            deckX: width *0.15,
-            deckY: height *0.58,
+            deckX: firstCardX,
+            deckY: height *0.12,
             
-            bareHandedX: width *0.30,
-            bareHandedY: height *0.75,
+            bareHandedX: firstCardX,
+            bareHandedY: height *0.55,
 
-            weaponX: width *0.70,
-            weaponY: height *0.75,
+            weaponX: firstCardX + cardWidth + cardSpacing,
+            weaponY: height *0.55,
             
-            monsterDefeatedX: width *0.70,
-            monsterDefeatedY: height *0.90,
+            monsterDefeatedX: firstCardX + cardWidth*2 + cardSpacing*2,
+            monsterDefeatedY: height *0.55,
             
-            escapeX: width *0.80,
-            escapeY: height *0.60,
+            escapeX: firstCardX + cardWidth*3 + cardSpacing*3,
+            escapeY: height *0.55,
             
             healthX: width *0.93,
             healthY: height *0.08

@@ -34,4 +34,9 @@ export class DeckView{
     onDeckClicked(callback: ()=>void):void{
         this.rectangle.on('deck-clicked', callback);
     }
+
+    setLayoutPosition(x:number, y:number):void{
+        this.rectangle.setPosition(x,y);
+        this.countText.setPosition(x, y);
+    }
 }
