@@ -121,7 +121,7 @@ export class WeaponView{
             ease: 'Cubic.easeIn',
             onComplete
         });
-    }
+    } 
 
     getLastDefeatedPosition():{x:number; y:number}{
         return { 

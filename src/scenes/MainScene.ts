@@ -9,7 +9,6 @@ import { cardTextureKey } from '../game/cardTextures';
 import { Suit } from '../domain/enums/Suit';
 import { LayoutConfig } from '../game/LayoutConfig';
 import { calculateLayout } from '../game/calculateLayout';
-import { CardView } from '../game/CardView';
 
 export class MainScene extends Phaser.Scene{
 
@@ -65,6 +64,8 @@ export class MainScene extends Phaser.Scene{
         this.roomView = new RoomView(
             this, 
             this.layout.roomY,
+            this.layout.deckX,
+            this.layout.deckY,
             this.layout.cardWidth,
             this.layout.cardHeight,
             this.layout.cardSpacing
@@ -84,7 +85,14 @@ export class MainScene extends Phaser.Scene{
         );
         this.bareHandedButton.on('clicked', () => this.onBareHandClicked());
 
-        this.weaponView= new WeaponView(this, this.layout.weaponX, this.layout.weaponY);
+        this.weaponView= new WeaponView(
+            this, 
+            this.layout.weaponX, 
+            this.layout.weaponY,
+            this.layout.cardSpacing,
+            this.layout.cardWidth,
+            this.layout.cardHeight
+        );
         this.weaponView.onWeaponClicked(() => this.onWeaponSlotClicked());
 
         this.escapeButton = new CardButton( 
@@ -99,7 +107,13 @@ export class MainScene extends Phaser.Scene{
         );
         this.escapeButton.on('clicked', ()=> this.handle ( () => this.onEscapeClicked()));
 
-        this.deckView = new DeckView(this, this.layout.deckX, this.layout.deckY);
+        this.deckView = new DeckView(
+            this, 
+            this.layout.deckX, 
+            this.layout.deckY,
+            this.layout.cardWidth,
+            this.layout.cardHeight
+        );
         this.deckView.onDeckClicked(()=> this.handle ( () => this.onDeckClicked()));
 
         this.render();

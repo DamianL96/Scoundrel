@@ -18,6 +18,8 @@ export class RoomView{
     constructor( 
         private scene: Phaser.Scene, 
         private centerY: number,
+        private deckX: number,
+        private deckY: number,
         cardWidth:number = 180,
         cardHeight: number = 260,
         spacing: number = 20,
@@ -85,7 +87,7 @@ export class RoomView{
             //crea la carta nueva en la posicion del mazo
             cardView = new CardView(
                 this.scene, 
-                80, 150, 
+                this.deckX, this.deckY, 
                 card, true, 
                 this.cardWidth, this.cardHeight
             );

@@ -8,12 +8,12 @@ export class DeckView{
         scene: Phaser.Scene, 
         x:number, 
         y:number,
-        cardWidth: number = 180,
-        cardHeight: number = 260    
+        private cardWidth: number = 180,
+        private cardHeight: number = 260    
     ){
         this.rectangle = scene.add.rectangle(
             x, y, 
-            cardWidth, cardHeight, 
+            this.cardWidth, this.cardHeight, 
             0x1b3a5c
         ).setStrokeStyle(1, 0x000000);
         

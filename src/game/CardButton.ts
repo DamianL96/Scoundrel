@@ -277,8 +277,11 @@ export class CardButton extends Phaser.GameObjects.Container{
     }
 
     animateDefeat( target:{x:number; y:number}|null, onComplete: ()=>void):void{
+        const originalDepth = this.depth;
+
         this.setInputEnabled(false);
         this.scene.tweens.killTweensOf(this);
+        this.setDepth(1000);
 
         if(target){
             //monstruo derrotado por arma
@@ -287,7 +290,10 @@ export class CardButton extends Phaser.GameObjects.Container{
                 x:target.x, y:target.y,
                 duration: 350,
                 ease: 'Cubic.easeInOut',
-                onComplete
+                onComplete:()=>{
+                    this.setDepth(originalDepth);
+                    onComplete();
+                }
             });
 
         }else{
