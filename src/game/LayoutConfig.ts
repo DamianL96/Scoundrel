@@ -1,5 +1,6 @@
 export interface LayoutConfig{
     isMobile: boolean;
+    isTablet: boolean;
 
     //cartas
     cardWidth: number;
@@ -8,6 +9,7 @@ export interface LayoutConfig{
 
     //habitacion
     roomY: number;
+    columns: number;
 
     //mazo
     deckX: number;
@@ -33,4 +35,5 @@ export interface LayoutConfig{
     //vida
     healthX: number;
     healthY: number;
+    healthText: number;
 }

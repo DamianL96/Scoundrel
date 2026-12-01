@@ -59,7 +59,7 @@ export class MainScene extends Phaser.Scene{
         this.gameSession = new GameSession();
         this.gameSession.start();
 
-        this.healthText = this.add.text(this.layout.healthX, this.layout.healthY, '', { fontSize:'24px', color: '#ffffff'});
+        this.healthText = this.add.text(this.layout.healthX, this.layout.healthY, '', { fontSize:`${this.layout.healthText}px`, color: '#ffffff'});
         this.healthText.setOrigin(0.5);
 
         this.roomView = new RoomView(
@@ -69,7 +69,8 @@ export class MainScene extends Phaser.Scene{
             this.layout.deckY,
             this.layout.cardWidth,
             this.layout.cardHeight,
-            this.layout.cardSpacing
+            this.layout.cardSpacing,
+            this.layout.columns
         );
         this.roomView.onCardClicked(card => this.handle(() => this.onCardClicked(card)));
 
@@ -132,7 +133,7 @@ export class MainScene extends Phaser.Scene{
         this.layout = calculateLayout(gameSize.width, gameSize.height);
         
         //actualizar las posiciones de vistas y tamaño de cartas cuando se redimenciona la ventana
-        this.roomView.updateLayout(this.layout.roomY, this.layout.deckX, this.layout.deckY, this.layout.cardWidth, this.layout.cardHeight, this.layout.cardSpacing);
+        this.roomView.updateLayout(this.layout.roomY, this.layout.deckX, this.layout.deckY, this.layout.cardWidth, this.layout.cardHeight, this.layout.cardSpacing, this.layout.columns);
         
         this.deckView.setLayoutSize(this.layout.cardWidth, this.layout.cardHeight);
         this.deckView.setLayoutPosition(this.layout.deckX, this.layout.deckY);
@@ -146,6 +147,7 @@ export class MainScene extends Phaser.Scene{
         this.escapeButton.setLayoutPosition(this.layout.escapeX, this.layout.escapeY);
         
         this.healthText.setPosition(this.layout.healthX, this.layout.healthY);
+        this.healthText.setFontSize(`${this.layout.healthText}px`);
     }
 
     private render(): void{
@@ -245,7 +247,7 @@ export class MainScene extends Phaser.Scene{
     private animateHealtChange(previousHealt: number, currentHealth: number):void{
         const counter = { value:previousHealt };
 
-        this.healthText.setText(`Vida: ${previousHealt}`);
+        this.healthText.setText(`♥: ${previousHealt}`);
 
         this.tweens.add({
             targets:counter,
@@ -254,11 +256,11 @@ export class MainScene extends Phaser.Scene{
             ease:'Cubic.easeOut',
             onUpdate:()=>{
                 this.healthText.setText(
-                    `Vida: ${Math.round(counter.value)}`
+                    `♥: ${Math.round(counter.value)}`
                 );
             },
             onComplete:()=>{
-                this.healthText.setText(`Vida: ${currentHealth}`);
+                this.healthText.setText(`♥ ${currentHealth}`);
             }
         });
 

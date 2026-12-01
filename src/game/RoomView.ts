@@ -1,7 +1,6 @@
 import * as Phaser from 'phaser';
 import { Card } from "../domain/Card";
 import { CardView } from "./CardView";
-import { calculateLayout } from './calculateLayout';
 import { calculateRoomPositions } from './roomLayout';
 
 export class RoomView{
@@ -50,21 +49,6 @@ export class RoomView{
             return stillExists;
         });
 
-
-        const totalWidth= 
-            this.columns * this.cardWidth + 
-            (this.columns - 1) * this.spacing;
-
-        const totalRows = Math.ceil(RoomView.SLOTS / this.columns);
-        const rowSpacing = 14;
-
-        const startX= 
-            (this.scene.scale.width - totalWidth) / 2 +
-            this.cardWidth / 2; 
-        
-        const startY = this.centerY - ((totalRows -1) *
-            (this.cardHeight + rowSpacing)) / 2;
-
         const positions = calculateRoomPositions(
             this.scene.scale.width,
             this.centerY,
@@ -79,9 +63,6 @@ export class RoomView{
 
         this.slots.forEach( (card, slotIndex)=>{
             if(card === null)return;
-
-            const column = slotIndex % this.columns;
-            const row = Math.floor(slotIndex / this.columns);
 
             const {x, y} = positions[slotIndex];
 
@@ -192,7 +173,7 @@ export class RoomView{
 
     updateLayout(
         centerY:number, deckX:number, deckY:number,
-        cardWidth:number, cardHeight:number, spacing:number
+        cardWidth:number, cardHeight:number, spacing:number, columns:number
     ):void{
 
         this.centerY = centerY;
@@ -202,6 +183,7 @@ export class RoomView{
         this.cardWidth = cardWidth;
         this.cardHeight = cardHeight;
         this.spacing = spacing;
+        this.columns = columns;
 
         const totalWidth = this.columns*this.cardWidth + (this.columns-1)*this.spacing;
         const totalRows = Math.ceil(RoomView.SLOTS/this.columns);
@@ -224,7 +206,7 @@ export class RoomView{
 
             cardView.setLayoutSize(this.cardWidth, this.cardHeight);
             cardView.setLayoutPosition(x, y);
-        })
+        });
 
     }
 }
