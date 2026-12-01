@@ -131,13 +131,24 @@ export class WeaponView{
     }
 
 
-    updateLayout(x:number, y:number, spacing:number):void{
+    updateLayout(
+        x:number, y:number, spacing:number,
+        cardWidth:number, cardHeight:number
+    ):void{
         this.x= x;
         this.y= y;
         this.spacing = spacing;
 
+        this.cardWidth = cardWidth;
+        this.cardHeight = cardHeight;
+
+        this.weaponCardView?.setLayoutSize(cardWidth, cardHeight); //redimensionar arma equipada
         this.weaponCardView?.setLayoutPosition(x,y); //reubicar arma equipada
+
+        this.emptySlot?.setLayoutSize(cardWidth, cardHeight);
         this.emptySlot?.setLayoutPosition(x,y); //reubicar espacio vacio si no hay arma
+
+        this.lastDefeatedView?.setLayoutSize(cardWidth, cardHeight);
         this.lastDefeatedView?.setLayoutPosition(x+ this.cardWidth+ this.spacing, y); //reubicar ultimo monstruo derrotado
     }
 }

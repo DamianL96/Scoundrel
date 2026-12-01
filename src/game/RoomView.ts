@@ -1,7 +1,8 @@
 import * as Phaser from 'phaser';
 import { Card } from "../domain/Card";
 import { CardView } from "./CardView";
-import { Room } from '../domain/Room';
+import { calculateLayout } from './calculateLayout';
+import { calculateRoomPositions } from './roomLayout';
 
 export class RoomView{
     
@@ -64,6 +65,16 @@ export class RoomView{
         const startY = this.centerY - ((totalRows -1) *
             (this.cardHeight + rowSpacing)) / 2;
 
+        const positions = calculateRoomPositions(
+            this.scene.scale.width,
+            this.centerY,
+            this.cardWidth,
+            this.cardHeight,
+            this.spacing,
+            this.columns,
+            RoomView.SLOTS
+        )
+
         let animationIndex = 0;
 
         this.slots.forEach( (card, slotIndex)=>{
@@ -72,8 +83,7 @@ export class RoomView{
             const column = slotIndex % this.columns;
             const row = Math.floor(slotIndex / this.columns);
 
-            const x = startX + column * (this.cardWidth + this.spacing);
-            const y = startY + row * (this.cardHeight + rowSpacing);
+            const {x, y} = positions[slotIndex];
 
             //ya existe la carta?
             let cardView = this.cardViews.find( view=> view.getCard().equals(card));
@@ -180,11 +190,18 @@ export class RoomView{
         });
     }
 
-    updateLayout(centerY:number, deckX:number, deckY:number):void{
+    updateLayout(
+        centerY:number, deckX:number, deckY:number,
+        cardWidth:number, cardHeight:number, spacing:number
+    ):void{
 
         this.centerY = centerY;
         this.deckX = deckX;
         this.deckY = deckY;
+
+        this.cardWidth = cardWidth;
+        this.cardHeight = cardHeight;
+        this.spacing = spacing;
 
         const totalWidth = this.columns*this.cardWidth + (this.columns-1)*this.spacing;
         const totalRows = Math.ceil(RoomView.SLOTS/this.columns);
@@ -199,12 +216,13 @@ export class RoomView{
             const row = Math.floor(slotIndex/this.columns);
 
             const x = startX +column *(this.cardWidth +this.spacing);
-            const y = startY + row *(this.cardHeight +rowSpacing);
+            const y = startY +row *(this.cardHeight +rowSpacing);
 
             const cardView = this.getCardView(card);
 
             if(!cardView) return;
 
+            cardView.setLayoutSize(this.cardWidth, this.cardHeight);
             cardView.setLayoutPosition(x, y);
         })
 

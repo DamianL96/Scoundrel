@@ -59,7 +59,8 @@ export class MainScene extends Phaser.Scene{
         this.gameSession = new GameSession();
         this.gameSession.start();
 
-        this.healthText = this.add.text(20, 20, '', { fontSize:'24px', color: '#ffffff'});
+        this.healthText = this.add.text(this.layout.healthX, this.layout.healthY, '', { fontSize:'24px', color: '#ffffff'});
+        this.healthText.setOrigin(0.5);
 
         this.roomView = new RoomView(
             this, 
@@ -130,12 +131,20 @@ export class MainScene extends Phaser.Scene{
 
         this.layout = calculateLayout(gameSize.width, gameSize.height);
         
-        //actualizar las posiciones de vistas
-        this.roomView.updateLayout(this.layout.roomY, this.layout.deckX, this.layout.deckY);
+        //actualizar las posiciones de vistas y tamaño de cartas cuando se redimenciona la ventana
+        this.roomView.updateLayout(this.layout.roomY, this.layout.deckX, this.layout.deckY, this.layout.cardWidth, this.layout.cardHeight, this.layout.cardSpacing);
+        
+        this.deckView.setLayoutSize(this.layout.cardWidth, this.layout.cardHeight);
         this.deckView.setLayoutPosition(this.layout.deckX, this.layout.deckY);
-        this.weaponView.updateLayout(this.layout.weaponX, this.layout.weaponY, this.layout.cardSpacing);
+
+        this.weaponView.updateLayout(this.layout.weaponX, this.layout.weaponY, this.layout.cardSpacing,this.layout.cardWidth, this.layout.cardHeight);
+        
+        this.bareHandedButton.setLayoutSize(this.layout.cardWidth,this.layout.cardHeight);
         this.bareHandedButton.setLayoutPosition(this.layout.bareHandedX, this.layout.bareHandedY);
+        
+        this.escapeButton.setLayoutSize(this.layout.cardWidth, this.layout.cardHeight);
         this.escapeButton.setLayoutPosition(this.layout.escapeX, this.layout.escapeY);
+        
         this.healthText.setPosition(this.layout.healthX, this.layout.healthY);
     }
 

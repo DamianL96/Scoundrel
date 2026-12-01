@@ -50,19 +50,19 @@ export class CardButton extends Phaser.GameObjects.Container{
         }
 
         if (hasImage) {
-            const image = scene.add.image(0, 0, textureKey!)
+            this.image = scene.add.image(0, 0, textureKey!)
                 .setDisplaySize(this.cardWidth, this.cardHeight);
 
-            this.add([image, this.rectangulo]);
+            this.add([this.image, this.rectangulo]);
             
         } else {
-            const text = scene.add.text(0, 0, label, {
+            this.text = scene.add.text(0, 0, label, {
                 fontSize: `${Math.max(12, this.cardWidth *0.1)}px`,
                 color: '#000000',
                 align: 'center'
             }).setOrigin(0.5);
 
-            this.add([this.rectangulo, text]);
+            this.add([this.rectangulo, this.text]);
         }
 
         scene.add.existing(this);
@@ -138,6 +138,21 @@ export class CardButton extends Phaser.GameObjects.Container{
         this.setRotation(0);
     }
 
+    setLayoutSize(width:number, height:number):void{
+        this.cardWidth = width;
+        this.cardHeight = height;
+
+        this.rectangulo.setSize(width, height);
+
+        if(this.rectangulo.input){
+            this.rectangulo.input.hitArea.setTo(
+                0, 0, width, height
+            );
+        }
+
+        this.image?.setDisplaySize(width, height);
+        this.text?.setFontSize(`${Math.max(12, width*0.1)}px`);
+    }
 
     ///ANIMACIONES--------------------------------------------------------------------------
     ///-------------------------------------------------------------------------------------

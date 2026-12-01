@@ -39,4 +39,19 @@ export class DeckView{
         this.rectangle.setPosition(x,y);
         this.countText.setPosition(x, y);
     }
+
+    setLayoutSize(width:number, height:number):void{
+        this.cardWidth = width;
+        this.cardHeight = height;
+
+        this.rectangle.setSize(width, height);
+
+        if(this.rectangle.input){
+            this.rectangle.input.hitArea.setTo(
+                0, 0, width, height
+            );
+        }
+        this.countText.setFontSize(`${Math.max(12, width *0.11)}px`);
+    }
+
 }

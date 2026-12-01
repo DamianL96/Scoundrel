@@ -1,14 +1,22 @@
 import { LayoutConfig } from "./LayoutConfig";
+import { calculateRoomPositions } from "./roomLayout";
 
 export function calculateLayout(width: number, height:number):LayoutConfig{
-    const isMobile = width < 700 || height > width;
+    const isMobile = width < 769;
 
-    const cardWidth = isMobile ? 85 : 180;
-    const cardHeight = isMobile ? 123 : 260;
+    const cardWidth = isMobile ? 85 : 140;
+    const cardHeight = isMobile ? 123 : 202;
     const cardSpacing = isMobile ? 8 : 20;
 
     const totalRoomWidth = cardWidth *4 + cardSpacing *3;
-    const firstCardX = (width - totalRoomWidth) /2 + cardWidth /2;
+
+    const roomY = isMobile ? height*0.30: height*0.34;
+    const roomPositions = calculateRoomPositions(
+        width, roomY, cardWidth, cardHeight, cardSpacing
+    );
+
+    const firstCardX = roomPositions[0].x;
+    const lastCardX = roomPositions[3].x;
 
     if(isMobile){
         return{
@@ -47,10 +55,10 @@ export function calculateLayout(width: number, height:number):LayoutConfig{
         cardHeight,
         cardSpacing,
 
-        roomY: height * 0.34,
+        roomY: height * 0.46,
 
-        deckX: width * 0.12,
-        deckY: height * 0.34,
+        deckX: firstCardX,
+        deckY: height * 0.14,
 
         bareHandedX:firstCardX,
         bareHandedY: height * 0.75,
@@ -64,7 +72,7 @@ export function calculateLayout(width: number, height:number):LayoutConfig{
         escapeX: firstCardX + cardWidth*3 + cardSpacing*3,
         escapeY: height * 0.75,
 
-        healthX: width * 0.93,
-        healthY: height * 0.08
+        healthX: lastCardX,
+        healthY: cardHeight/2
     }
 }
